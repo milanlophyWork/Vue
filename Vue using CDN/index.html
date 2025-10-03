@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang=""en>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="vieport" content="width=device-width", initial-scale="1.0">
+        <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+        <title>Vue Test</title>
+    </head>
+
+    <body>
+        <p>Vue setup using CDN</p>
+        <div id="app">
+            <h1>
+                {{message}} <!--We bind UI to this specific div element. {{...}} => interpolation -->
+            </h1>
+            <button @click="clickMe">Click</button> <!-- adding an event -->
+        </div>
+
+        <script>
+            const app = Vue.createApp({
+                data(){ // using fn data() as now we are using options API method not composition API. 
+                    return{
+                        message : 'Hello from vue'        
+                    }
+                },
+                methods: {
+                    clickMe(){
+                        console.log('Button Clicked!')
+                        this.message = 'Updated message' // we can access data from the method
+                    }
+                }
+            })
+
+            app.mount('#app') // Mounting app variable to div with id 'app'
+        </script>
+    </body>
+</html>
