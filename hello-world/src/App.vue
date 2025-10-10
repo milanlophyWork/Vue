@@ -23,7 +23,7 @@
   // using lifecycle methods , import it first
   onMounted(async ()=> {
     try{
-      const response = await fetch('https://jsonplaceholder.typicode.com/todos?_limit=15')
+      const response = await fetch('https://jsonplaceholder.code.com/todos?_limit=15')
       const data = await response.json()
       tasks.value = data.map(task => task.title) // data is object so use map
     }catch(error){
